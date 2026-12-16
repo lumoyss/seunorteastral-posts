@@ -176,8 +176,9 @@ footer img{width:44px;opacity:.8}
       <li>Avisos dos dias fortes e novidades em primeira mão</li>
     </ul>
     <div class="preco" style="margin-bottom:10px"><b>R$ 14,90</b><span class="apagado" style="font-size:15px">&nbsp;por mês</span></div>
-    <a class="btn" data-clube href="#">Quero entrar no Clube</a>
-    <p class="apagado" style="font-size:12.5px;margin:10px 0 0">Você chama a gente no WhatsApp, faz a assinatura e entra no grupo.</p>
+    <a class="btn" data-clube-pagar href="#">Assinar agora · R$ 14,90/mês</a>
+    <a class="btn sec" style="margin-top:10px" data-clube href="#">Falar comigo no WhatsApp</a>
+    <p class="apagado" style="font-size:12.5px;margin:10px 0 0">Pagou, já aparece o botão pra entrar no grupo. Dúvida? Chama no WhatsApp que eu te ajudo.</p>
   </div>
 
   <div class="cartao hoje" aria-live="polite">
@@ -399,8 +400,8 @@ footer img{width:44px;opacity:.8}
    link = link de pagamento (InfinitePay, Mercado Pago...). Vazio = o botão abre a conversa no WhatsApp.
    WHATSAPP = número com 55 e DDD, só números. Vazio = abre o direct do Instagram. */
 const WHATSAPP = '5512978135703';
-/* convite da Comunidade do Clube. Vazio = o botão abre a conversa no WhatsApp. */
-const CLUBE = 'https://chat.whatsapp.com/DML4AbXtqtrL75tV9FwLAA';
+/* link da assinatura do Clube no Mercado Pago (R$ 14,90/mês). Vazio = o botão abre o WhatsApp. */
+const PAGAR_CLUBE = '';
 const INSTAGRAM = 'seunorteastral';
 const PRODUTOS = {
   completo: { nome:'Mapa Astral Completo', de:'129,90', por:'89,90', link:'' },
@@ -430,6 +431,7 @@ const SIGNOS = [
   const zap=t=>WHATSAPP?'https://wa.me/'+WHATSAPP+(t?'?text='+encodeURIComponent(t):''):dm();
   const MSG={oi:'Oi, Seu Norte! Vim pelo site.',clube:'Oi, Seu Norte! Vim pelo site e quero assinar o Clube do Seu Norte (R$ 14,90 por mês).'};
   $$('[data-clube]').forEach(a=>{a.href=zap(MSG.clube);a.target='_blank';a.rel='noopener'});
+  $$('[data-clube-pagar]').forEach(a=>{a.href=PAGAR_CLUBE||zap(MSG.clube);a.target='_blank';a.rel='noopener'});
   $$('[data-zap]').forEach(a=>{a.href=zap(MSG[a.dataset.zap]);a.target='_blank';a.rel='noopener'});
   $$('[data-de]').forEach(e=>{e.textContent='de R$ '+PRODUTOS[e.dataset.de].de});
   $$('[data-por]').forEach(e=>{e.textContent='R$ '+PRODUTOS[e.dataset.por].por});
