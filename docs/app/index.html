@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seu Norte · telas do app</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0f1430;--n2:#1b2350;--n3:#26306a;--o:#c9a24a;--o2:#e6c97a;--c:#fbf7ee;--ne:#9aa0b4;--v:#5fd17a;--r:#e2654f;--a:#e8c34a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 30% 0,#222c66,#080b1c 70%);color:var(--c);font:15px/1.5 Montserrat,Arial,sans-serif;min-height:100vh}
+.top{max-width:1100px;margin:0 auto;padding:22px 16px 8px}
+h1{font:600 36px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--o2);margin:0 0 4px}
+.top p{margin:0;color:var(--ne);font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:260px minmax(0,390px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+.list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#ffffff08;border:1px solid #c9a24a33;color:var(--c);border-radius:14px;padding:11px 12px;margin-bottom:8px;font:500 14px Montserrat;cursor:pointer;min-height:44px}
+.list button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--n3);color:var(--o2);font-size:12px;flex:none}
+.list button.on{background:linear-gradient(90deg,#c9a24a33,#c9a24a11);border-color:var(--o)}
+.phone{width:390px;max-width:100%;height:800px;border-radius:44px;border:10px solid #05070f;box-shadow:0 0 0 2px #c9a24a55,0 30px 80px #000a;overflow:hidden;position:relative;background:linear-gradient(180deg,#1c2560,#0c1029 60%)}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:18px 18px 90px;display:none}
+.scr.on{display:block}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 20% 30%,#f3e2b0,transparent),radial-gradient(1px 1px at 70% 12%,#f3e2b0,transparent),radial-gradient(1.5px 1.5px at 85% 40%,#f3e2b0,transparent),radial-gradient(1px 1px at 40% 70%,#f3e2b0aa,transparent),radial-gradient(1px 1px at 10% 85%,#f3e2b0aa,transparent),radial-gradient(1.4px 1.4px at 55% 50%,#f3e2b0,transparent),radial-gradient(1px 1px at 90% 80%,#f3e2b0,transparent);opacity:.7}
+.notes{background:#ffffff08;border:1px solid #c9a24a33;border-radius:18px;padding:16px 18px}
+.notes h2{font:600 24px/1.1 'Cormorant Garamond',serif;color:var(--o2);margin:0 0 8px}
+.notes h3{font-size:12px;color:var(--o);margin:14px 0 4px;font-weight:600}
+.notes ul{margin:0;padding-left:18px}.notes li{margin:3px 0}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.t1{font:600 30px/1.05 'Cormorant Garamond',serif;color:var(--o2);margin:6px 0}
+.small{font-size:12px;color:var(--ne)}
+.card{background:linear-gradient(160deg,#ffffff10,#ffffff05);border:1px solid #c9a24a44;border-radius:20px;padding:14px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font:700 15px Montserrat;color:#141a33;background:linear-gradient(90deg,#c9a24a,#f0d68e);cursor:pointer;margin-top:10px;min-height:48px}
+.btn.ghost{background:transparent;color:var(--o2);border:1px solid var(--o)}
+label{display:block;font-size:12px;color:var(--o2);margin:12px 0 4px}
+input,select{width:100%;font:16px Montserrat;padding:12px 14px;border-radius:14px;border:1px solid #c9a24a55;background:#0a0e24;color:var(--c)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--o2);outline-offset:2px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:#0a0e24aa;border:1px solid #c9a24a55;font-size:12px;color:var(--o2)}
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.grid12 button{background:#0a0e24;border:1px solid #c9a24a33;color:var(--c);border-radius:12px;padding:8px 2px;font:500 11px Montserrat;cursor:pointer;min-height:44px}
+.grid12 button.on{border-color:var(--o2);background:#c9a24a22}
+.grid12 button span{display:block;font-size:18px;color:var(--o2)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.av{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f6c96e33,#26306a);border:2px solid var(--o);display:grid;place-items:center;flex:none;overflow:hidden}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.cal .w{font-size:10px;color:var(--ne);text-align:center}
+.cal button{position:relative;aspect-ratio:1/1.15;border-radius:10px;border:1px solid #ffffff14;background:#ffffff08;color:var(--c);font:600 13px Montserrat;cursor:pointer;padding:4px 0 0 7px;text-align:left}
+.cal button i{position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px}
+.cal button small{position:absolute;right:5px;bottom:3px;font-size:9px;color:var(--ne);font-weight:500}
+.cal button.hj{border-color:var(--o2);background:#c9a24a22}
+.cal button em{position:absolute;right:4px;top:3px;font-style:normal;font-size:9px;color:var(--o2)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:72px;background:#080b1ef2;border-top:1px solid #c9a24a44;display:none;grid-template-columns:repeat(5,1fr)}
+.nav.on{display:grid}
+.nav button{background:none;border:0;color:var(--ne);font:500 10px Montserrat;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button span{font-size:19px}
+.nav button.on{color:var(--o2)}
+.nav .jogo span{width:44px;height:44px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,#c9a24a,#f0d68e);color:#141a33;display:grid;place-items:center;box-shadow:0 0 18px #e6c97a77}
+.ind{display:grid;grid-template-columns:128px minmax(0,1fr) 28px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar{height:9px;border-radius:9px;background:#ffffff14;overflow:hidden}.bar div{height:100%;border-radius:9px}
+.duo{position:relative;height:9px;border-radius:9px;background:linear-gradient(90deg,#ff9a5a,#ffffff22 50%,#7ab8ff);margin:8px 0 2px}
+.duo b{position:absolute;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--c);border:3px solid var(--o)}
+.tabs{display:flex;gap:6px;margin:10px 0 4px}
+.tabs button{flex:1;border-radius:12px;border:1px solid #c9a24a55;background:transparent;color:var(--c);padding:9px;font:600 12px Montserrat;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--o);color:#141a33}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:13px}
+.task i{font-style:normal;font-size:16px}
+.tag{font-size:11px;border-radius:8px;padding:2px 7px;margin-left:4px}
+.ok{background:#5fd17a22;color:#9fe6a8}.no{background:#e2654f22;color:#ff9a86}
+.ask{display:flex;gap:6px;margin-top:8px}.ask input{flex:1}.ask button{width:52px;border-radius:14px;border:0;background:var(--o);font-size:18px;cursor:pointer}
+.ans{font-size:13px;margin-top:8px;color:#e9e2cc}
+.moon{width:42px;height:42px;border-radius:50%;background:#fbf2d4;box-shadow:0 0 18px #fbf2d466;position:relative;overflow:hidden;flex:none}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1b2350;transform:translateX(62%)}
+.seal{width:96px;height:96px;margin:30px auto 8px;border-radius:50%;border:2px solid var(--o);display:grid;place-items:center;box-shadow:0 0 30px #c9a24a44;background:radial-gradient(circle,#26306a,#0c1029)}
+.lock{opacity:.55;filter:blur(.3px)}
+@media(prefers-reduced-motion:no-preference){.scr.on{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}}}
+</style></head><body>
+<div class="top"><h1>Telas do app Seu Norte</h1><p>Protótipo pra gente trabalhar tela por tela. Clique nas telas à esquerda ou use os botões dentro do celular. Textos e números são de exemplo.</p></div>
+<div class="wrap">
+<div class="list" id="list"></div>
+<div class="phone"><div class="stars"></div>
+
+<section class="scr" id="s1">
+<div class="seal"><svg width="64" height="64" viewBox="-32 -32 64 64"><circle r="26" fill="none" stroke="#c9a24a" stroke-width="1.5"/><path d="M0 -30 L5 -5 L30 0 L5 5 L0 30 L-5 5 L-30 0 L-5 -5Z" fill="#e6c97a"/><circle r="4" fill="#141a33"/></svg></div>
+<div style="text-align:center"><div class="t1" style="font-size:40px">Seu Norte</div><div class="small">o céu de todo dia, pelo seu mapa</div></div>
+<label for="em">E-mail</label><input id="em" type="email" placeholder="seuemail@exemplo.com">
+<label for="pw">Senha</label><input id="pw" type="password" placeholder="••••••••">
+<label for="wa">WhatsApp (opcional, pra entrar no grupo)</label><input id="wa" type="tel" placeholder="(12) 9 0000-0000">
+<button class="btn" data-go="s2">Criar minha conta</button>
+<button class="btn ghost" data-go="s4">Já tenho conta</button>
+<p class="small" style="text-align:center;margin-top:14px">Grátis pra sempre no horóscopo geral.</p>
+</section>
+
+<section class="scr" id="s2">
+<div class="hd"><div><div class="small">terça, 22 de dezembro</div><div class="t1">Céu de hoje</div></div><div class="moon"></div></div>
+<span class="chip">🌙 Lua crescente em Áries (exemplo)</span>
+<div class="card"><b class="serif" style="font-size:21px;color:var(--o2)">Dia de começar, mas sem atropelar</b>
+<p style="margin:6px 0 0;font-size:14px">A Lua em signo de fogo dá coragem pra tirar do papel aquilo que ficou parado. À tarde o clima pesa um pouco: deixa conversas difíceis pra amanhã e foca no que depende só de você.</p>
+<p class="small" style="margin:8px 0 0">Bom pra: começar algo, academia, faxina rápida · Evite: discutir por mensagem</p></div>
+<b style="font-size:13px;color:var(--o2)">Recado pro seu signo</b>
+<div class="grid12" id="g12"></div>
+<div class="card" id="rec" style="font-size:14px"></div>
+<div class="card" style="border-color:var(--o);background:linear-gradient(160deg,#c9a24a2a,#ffffff05)">
+<b>🔒 Este mês tem um dia que vai mexer mais com você.</b>
+<p class="small" style="margin:4px 0 0">Crie seu personagem e descubra qual é, pelo seu mapa.</p>
+<button class="btn" data-go="s3">Criar meu personagem</button></div>
+</section>
+
+<section class="scr" id="s3">
+<div class="small">passo 1 de 2</div><div class="t1">Seu mapa nasce aqui</div>
+<p class="small" style="margin:0">Com isso a gente monta o seu céu de cada dia.</p>
+<label for="nm">Como quer ser chamado</label><input id="nm" value="Lucas">
+<label for="dt">Data de nascimento</label><input id="dt" type="date" value="1999-11-05">
+<label for="hr">Hora de nascimento</label><input id="hr" type="time" value="14:30">
+<p class="small" style="margin:6px 0 0">💡 A hora fica na certidão de nascimento ou na caderneta do hospital. Não sabe? Pode deixar em branco: o app funciona, só fica um pouco menos preciso.</p>
+<label for="cd">Cidade onde nasceu</label><input id="cd" value="São José dos Campos, SP">
+<label for="gn">Gênero do personagem</label><select id="gn"><option>Masculino</option><option>Feminino</option></select>
+<div class="card" style="display:flex;gap:12px;align-items:center">
+<svg width="70" height="90" viewBox="0 0 70 90"><ellipse cx="35" cy="46" rx="30" ry="42" fill="#ff8a3d" opacity=".25"/><circle cx="35" cy="26" r="14" fill="#d39d76" stroke="#1a1230" stroke-width="2"/><path d="M21 24 q2 -16 14 -16 q14 0 14 16 q-6 -8 -14 -8 q-8 0 -14 8z" fill="#4a2e1e"/><rect x="21" y="41" width="28" height="30" rx="10" fill="#1d2350" stroke="#1a1230" stroke-width="2"/><path d="M35 48 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z" fill="#e6c97a"/><rect x="24" y="70" width="9" height="14" rx="3" fill="#d9c9a6"/><rect x="37" y="70" width="9" height="14" rx="3" fill="#d9c9a6"/><circle cx="56" cy="40" r="6" fill="#ff8a3d"/></svg>
+<div style="font-size:13px"><b style="color:var(--o2)">Seu trio (exemplo)</b><br>☉ Sol em Escorpião: poder da água<br>☽ Lua em Leão: bichinho leãozinho<br>↑ Ascendente em Peixes<br><span class="small">Depois você monta o visual do boneco do seu jeito.</span></div></div>
+<button class="btn" data-go="s4">Ver meu calendário</button>
+</section>
+
+<section class="scr" id="s4">
+<div class="hd"><div><div class="small">Olá, Lucas ✦</div><div class="t1" style="margin:0">Dezembro</div></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="chip">🌙 crescente</span><div class="av"><svg width="40" height="40" viewBox="0 0 70 70"><circle cx="35" cy="30" r="15" fill="#d39d76"/><path d="M20 28 q2 -18 15 -18 q15 0 15 18 q-6 -9 -15 -9 q-9 0 -15 9z" fill="#4a2e1e"/><rect x="18" y="46" width="34" height="30" rx="12" fill="#1d2350"/></svg></div></div></div>
+<div class="tabs"><button>Semana</button><button class="on">Mês</button><button>Ano</button></div>
+<div class="card" style="padding:10px 12px;font-size:13px"><b style="color:var(--o2)">Seu mês em 1 frase:</b> fim de ano de colher o que plantou; o dia 28 pede calma no dinheiro.</div>
+<div class="cal" id="cal"></div>
+<div class="small" style="margin-top:6px">barrinha: <span style="color:var(--v)">■ fluido</span> · <span style="color:#9aa0b4">■ neutro</span> · <span style="color:var(--r)">■ tenso</span> · número = intensidade</div>
+<div class="card" data-go="s5" style="cursor:pointer"><div class="hd"><b class="serif" style="font-size:20px;color:var(--o2)">Hoje, terça 22</b><span class="chip">abrir →</span></div><p style="margin:4px 0 0;font-size:13px">Boa energia pra resolver pendências de trabalho. À noite, cuidado com gastos por impulso.</p></div>
+</section>
+
+<section class="scr" id="s5">
+<div class="hd"><button class="chip" data-go="s4" style="cursor:pointer">← Dezembro</button><span class="chip">intensidade 64</span></div>
+<div class="t1">Terça, 22 de dezembro</div>
+<div class="tabs" id="dtabs"><button class="on" data-t="p">Seu dia</button><button data-t="f">Pano de fundo</button></div>
+<div class="card" id="dp" style="font-size:14px"><p style="margin:0">Hoje o céu conversa direto com a sua casa do trabalho: é um ótimo dia pra fechar aquela pendência que você vem empurrando. A Lua passa pelo seu signo do Sol e dá um gás extra de manhã. À tarde, Vênus pede atenção no dinheiro: aquele "só hoje" pode virar arrependimento.</p><p style="margin:8px 0 0">À noite, conversa boa com quem você gosta. Fala o que sente, sem rodeio.</p></div>
+<div class="card" id="df" style="font-size:14px;display:none"><p style="margin:0">Saturno segue firme no seu setor de rotina e saúde: é uma fase de colocar ordem na vida, que vai até meados de 2027. Júpiter ajuda nas amizades e nos grupos. Isso não muda de um dia pro outro: é o clima de fundo destas semanas.</p></div>
+<b style="font-size:13px;color:var(--o2)">Como está seu dia</b>
+<div id="inds"></div>
+<div style="font-size:13px;margin-top:10px">Começar coisas novas ↔ Manter a rotina</div>
+<div class="duo"><b style="left:30%"></b></div><div class="small" style="display:flex;justify-content:space-between"><span>começar</span><span>manter</span></div>
+<div class="card"><b style="color:var(--o2)">Sua agenda</b>
+<div class="task"><i>✅</i><div>Reunião com cliente · manhã <span class="tag ok">bom horário</span></div></div>
+<div class="task"><i>⚠️</i><div>Comprar presentes · noite <span class="tag no">melhor amanhã</span><div class="small">Vênus tenso à noite: risco de gastar demais.</div></div></div>
+<div class="task"><i>➕</i><div class="small">Adicionar tarefa</div></div></div>
+<div class="card"><b style="color:var(--o2)">Pergunte pro Seu Norte</b>
+<div class="ask"><input id="q" placeholder="Hoje é bom pra faxina?"><button id="qb" aria-label="Perguntar">✦</button></div><div class="ans" id="qa"></div></div>
+</section>
+
+<section class="scr" id="s6">
+<div class="t1">Mundo dos planetas</div><p class="small" style="margin:0">Área do jogo (assinantes). Aqui só o lugar dela no app.</p>
+<div class="card" style="text-align:center;padding:30px 14px"><div style="font-size:54px">🌍</div><b>Você está na Terra</b><p class="small">Portal pros planetas · relatos · notícias de cada planeta</p></div>
+
+<div class="card lock">☿ Mercúrio · ♀ Vênus · ♂ Marte · ♃ Júpiter · ♄ Saturno · 🔒 em breve</div>
+<button class="btn ghost" data-go="s4">Voltar pro calendário</button>
+</section>
+
+<nav class="nav" id="nav"><button data-go="s4" class="on"><span>🗓</span>Calendário</button><button data-go="s2"><span>📰</span>Céu de hoje</button><button class="jogo" data-go="s6"><span>✦</span>Jogo</button><button data-go="s3"><span>☉</span>Meu mapa</button><button data-go="s1"><span>👤</span>Perfil</button></nav>
+</div>
+<div class="notes" id="notes"></div>
+</div>
+<script>
+{
+const T=[['s1','Cadastro',['E-mail + senha obrigatórios; WhatsApp opcional (pro grupo).','E-mails ficam salvos pra chamar a pessoa de volta.'],['Entrar com Google também? (mais fácil, menos gente desiste)','Nome do app: "Seu Norte" por enquanto.']],
+['s2','Céu de hoje (grátis)',['Primeira coisa depois do cadastro: horóscopo geral, mais completo que o do Instagram.','Recado curto por signo.','"Isca" do personalizado: tem um dia do mês que mexe mais com você.'],['Quem ainda não criou o personagem cai aqui ou no calendário geral?']],
+['s3','Criar personagem = criar o mapa',['Data, hora e cidade; a hora pode faltar, com aviso.','Dica de onde achar a hora.','Gênero entra aqui; o visual do boneco é montado depois (guardado pra 2027).'],['Mostrar Sol, Lua e Ascendente já aqui ou só depois?']],
+['s4','Calendário (tela principal)',['O app sempre abre aqui.','Barrinha à esquerda: verde, cinza ou vermelha pelo tom + número da intensidade (igual ao app atual).','Bonequinho no canto; botão do jogo no meio da barra de baixo.','Semana, Mês e Ano em cima; o mês abre com uma frase.'],['Lucas: a intensidade e o fluido/tenso não têm batido na vida. Repensar antes de usar aqui.']],
+['s5','Dia',['Previsão primeiro (horóscopo do dia da pessoa); agenda depois.','Aba "Pano de fundo" com os planetas lentos.','Indicadores: Amor, Dinheiro, Energia, Comunicação, Autocuidado + Começar ↔ Manter.','App opina nas tarefas; caixinha de pergunta com IA.'],['Quantas palavras no texto do dia?','A IA responde na hora ou só o que já foi escrito e aprovado?']],
+['s6','Jogo (pago)',['Área separada que também dá acesso a tudo.','Começa na Terra; portal pros planetas; cada planeta = lobby com relatos e notícias.'],['Fica pra depois (2027).']]];
+const L=document.getElementById('list'),N=document.getElementById('notes'),nav=document.getElementById('nav');
+L.innerHTML=T.map(([id,t],i)=>`<button data-go="${id}"><b>${i+1}</b>${t}</button>`).join('');
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));
+L.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));
+nav.classList.toggle('on',['s4','s5','s6'].includes(id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.go==id||(id=='s5'&&b.dataset.go=='s4')));
+const t=T.find(x=>x[0]==id);N.innerHTML=`<h2>${t[1]}</h2><h3>O que já foi decidido</h3><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul><h3>Pra decidir</h3><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.getElementById(id).scrollTop=0;try{history.replaceState(null,'','#'+id)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+const SG=[['♈','Áries','Energia alta: usa pra treinar, não pra brigar no trânsito.'],['♉','Touro','Dia bom pra cuidar do dinheiro com calma.'],['♊','Gêmeos','Aquela mensagem que você tá devendo: manda hoje.'],['♋','Câncer','Casa pede atenção. Uma arrumadinha já muda o humor.'],['♌','Leão','Você brilha no trabalho, só não aceita tarefa demais.'],['♍','Virgem','Organiza a semana hoje e respira melhor amanhã.'],['♎','Libra','Encontro bom à noite. Vai arrumada(o).'],['♏','Escorpião','Intuição afiada: confia no que sentir de manhã.'],['♐','Sagitário','Planeja aquela viagem, mesmo que seja só no papel.'],['♑','Capricórnio','Reconhecimento chegando. Segura a ansiedade.'],['♒','Aquário','Amigos trazem uma ideia boa. Escuta.'],['♓','Peixes','Dia sensível: menos rede social, mais descanso.']];
+const g=document.getElementById('g12'),rec=document.getElementById('rec');
+function sg(i){g.innerHTML=SG.map((s,j)=>`<button class="${i==j?'on':''}" data-s="${j}"><span>${s[0]}&#xFE0E;</span>${s[1]}</button>`).join('');rec.innerHTML=`<b style="color:var(--o2)">${SG[i][0]}&#xFE0E; ${SG[i][1]}:</b> ${SG[i][2]}`}
+g.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)sg(+b.dataset.s)});sg(7);
+// calendário dezembro 2026 (1º = terça)
+const cal=document.getElementById('cal');let h=['D','S','T','Q','Q','S','S'].map(d=>`<div class="w">${d}</div>`).join('')+'<div></div><div></div>';
+const r=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
+for(let d=1;d<=31;d++){const v=Math.round(25+r(d)*70),tn=r(d+40);const c=tn<.4?'var(--v)':tn<.75?'#9aa0b4':'var(--r)';
+h+=`<button class="${d==22?'hj':''}" data-go="s5">${d}<i style="background:${c}"></i><small>${v}</small>${d==28?'<em>✦</em>':''}</button>`}
+cal.innerHTML=h;
+const IN=[['❤️ Amor',72,'#ff7aa8'],['💰 Dinheiro',38,'#e8c34a'],['⚡ Energia',81,'#ff9a5a'],['💬 Comunicação',64,'#7ab8ff'],['🌿 Autocuidado',55,'#5fd17a']];
+document.getElementById('inds').innerHTML=IN.map(([n,v,c])=>`<div class="ind"><span>${n}</span><div class="bar"><div style="width:${v}%;background:${c}"></div></div><b style="font-size:12px;color:var(--o2)">${v}</b></div>`).join('');
+document.getElementById('dtabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('#dtabs button').forEach(x=>x.classList.toggle('on',x==b));document.getElementById('dp').style.display=b.dataset.t=='p'?'':'none';document.getElementById('df').style.display=b.dataset.t=='f'?'':'none'});
+document.getElementById('qb').addEventListener('click',()=>{const q=document.getElementById('q').value||'Hoje é bom pra faxina?';document.getElementById('qa').textContent=`"${q}" → Sim! De manhã é o melhor momento: energia alta e Lua ajudando a desapegar. Só não deixa pra noite. (exemplo)`});
+const st=(location.hash||'').slice(1);go(T.some(t=>t[0]==st)?st:'s1');
+}
+</script>
+</body></html>
